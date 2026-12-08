@@ -17,9 +17,20 @@ def emotion_detector(text_to_analyze):
         }
     }
 
-    # Send a POSt request to the Watson NLP API
+    # Send a POST request to the Watson NLP API
     response = requests.post(url, json=input_json, headers=headers)
 
+    # Handle invalid or blank input
+    if response.status_code == 400:
+        return {
+            "anger": None,
+            "disgust": None,
+            "fear": None,
+            "joy": None,
+            "sadness": None,
+            "dominant_emotion": None
+        }
+        
     # Convert the response text into a dictionary
     formatted_response = json.loads(response.text)
 
